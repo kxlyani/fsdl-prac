@@ -1,0 +1,5 @@
+[
+  { "name": "Shoes", "price": 999 },
+  { "name": "Watch", "price": 1999 },
+  { "name": "Bag", "price": 1499 }
+]

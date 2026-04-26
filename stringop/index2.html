@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>
+        stopwatch
+    </h3>
+    <div id="display">00:00:00</div>
+
+    <button onclick="start()">start</button>
+    <button onclick="stop()">stop</button>
+    <button onclick="reset()">reset</button>
+
+    <script>
+        let seconds = 0;
+        let interval = 0;
+
+        function updateDisplay(){
+            let hours = Math.floor(seconds / 3600)
+            let mins = Math.floor((seconds % 3600) /60)
+            let secs = Math.floor(seconds % 60)
+
+            
+        }
+
+        function start(){
+            if(interval) return;
+            interval = setInterval(() => {
+                seconds++;
+                updateDisplay();
+            }, 1000)
+        }
+
+        function stop(){
+            clearInterval(interval);
+            interval = null;
+        }
+
+        function reset(){
+            stop()
+            seconds = 0
+            updateDisplay();
+        }
+    </script>
+</body>
+</html>

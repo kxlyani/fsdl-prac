@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="navbar-container">
+        <ul>
+          <li><a href="#products">Products</a></li>
+          <li>
+            <a href="#gallery">Galllery</a>
+            <select id="dropdown">
+              <option>value</option>
+              <option>value</option>
+              <option>value</option>
+            </select>
+          </li>
+          <li>
+            <a href="#pricing">Pricing</a>
+            <select id="dropdown">
+              <option>value</option>
+              <option>value</option>
+              <option>value</option>
+            </select>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <input type="search" id="search-input" />
+          <a href="#myaccount">My Account</a>
+          <button class="cart-button">My cart</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="product-gallery">
+        <h3>Product Gallery</h3>
+        <div id="product-grid"></div>
+        <div id="product-cart"></div>
+      </section>
+      <h3>my Account</h3>
+      <section class="profile-previewer">
+        <form class="profile-form">
+          <label>Name</label>
+          <input type="text" name="input-name" id="input-name" oninput="updateProfile()"/>
+          <label>Email</label>
+          <input type="email" name="input-email" id="input-email" oninput="updateProfile()"/>
+          <label>Role</label>
+          <select id="input-role" oninput="updateProfile()">
+            <option>Buyer</option>
+            <option>Seller</option>
+          </select>
+          <label>Bio</label>
+          <textarea id="input-bio" oninput="updateProfile()"></textarea>
+        </form>
+
+        <div class="profile-card">
+          <div id="profile-avatar"></div>
+          <h3 id="pc-name">Your Name</h3>
+          <p id="pc-email">your@email.com</p>
+          <p id="pc-bio"></p>
+          <span id="pc-role">Customer</span>
+        </div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
