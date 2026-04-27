@@ -1,0 +1,23 @@
+ body { font-family: Arial, sans-serif; background: #f0f4f8; color: #222; }
+
+header{
+    text-align: center;
+
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  /* padding: 20px; */
+  margin-top: 30px;
+  margin: 30px;
+}
+
+.chart-card {
+  /* width: 400px; */
+  border-radius: 6px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  background: white;
+}
