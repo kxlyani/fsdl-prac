@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Student & Event App</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f0f4f8; }
+
+    header { background: #1e3a5f; color: white; text-align: center; padding: 20px; }
+
+    .container { max-width: 900px; margin: 30px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+    .card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .card h2 { color: #1e3a5f; border-left: 4px solid #1e3a5f; padding-left: 10px; margin-bottom: 16px; font-size: 1.1rem; }
+
+    input, select {
+      width: 100%; padding: 9px; margin-bottom: 12px;
+      border: 1px solid #ccc; border-radius: 5px; font-size: 0.9rem;
+    }
+    button {
+      width: 100%; padding: 10px; background: #1e3a5f;
+      color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 0.9rem;
+    }
+    button:hover { background: #2d5a8e; }
+
+    /* TABLE */
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.85rem; }
+    th { background: #1e3a5f; color: white; padding: 8px; text-align: left; }
+    td { padding: 8px; border-bottom: 1px solid #eee; }
+    tr:hover td { background: #f0f4ff; }
+    .del-btn { background: #ef4444; padding: 4px 10px; width: auto; font-size: 0.78rem; border-radius: 4px; }
+
+    .full { grid-column: 1 / -1; }
+    .msg { color: green; font-size: 0.85rem; margin-top: 8px; display: none; }
+
+    @media(max-width:600px) { .container { grid-template-columns: 1fr; } .full { grid-column: 1; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🎓 Student & Event Management</h1>
+</header>
+
+<div class="container">
+
+  <!-- ADD STUDENT (#29) -->
+  <div class="card">
+    <h2>➕ Add Student</h2>
+    <input type="text"  id="s-name"   placeholder="Student Name" />
+    <input type="text"  id="s-roll"   placeholder="Roll No" />
+    <select id="s-branch">
+      <option value="">-- Select Branch --</option>
+      <option>CSE</option><option>IT</option>
+      <option>MECH</option><option>CIVIL</option><option>ENTC</option>
+    </select>
+    <button onclick="addStudent()">Add Student</button>
+    <p class="msg" id="s-msg">✅ Student added!</p>
+  </div>
+
+  <!-- EVENT REGISTRATION (#30) -->
+  <div class="card">
+    <h2>🎟️ Event Registration</h2>
+    <input type="text"  id="e-name"  placeholder="Your Name" />
+    <input type="email" id="e-email" placeholder="Email" />
+    <select id="e-event">
+      <option value="">-- Select Event --</option>
+      <option>Tech Fest</option><option>Hackathon</option>
+      <option>Cultural Fest</option><option>Sports Meet</option>
+    </select>
+    <button onclick="registerEvent()">Register</button>
+    <p class="msg" id="e-msg">✅ Registered!</p>
+  </div>
+
+  <!-- STUDENT RECORDS TABLE (#29) -->
+  <div class="card full">
+    <h2>📋 Student Records</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Roll No</th><th>Branch</th><th>Delete</th></tr></thead>
+      <tbody id="student-table"></tbody>
+    </table>
+  </div>
+
+  <!-- EVENT RECORDS TABLE (#30) -->
+  <div class="card full">
+    <h2>📋 Event Registrations</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Event</th></tr></thead>
+      <tbody id="event-table"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+  // Load data on page open
+  loadStudents();
+  loadEvents();
+
+  // ── STUDENTS ──
+  async function addStudent() {
+    const name   = document.getElementById('s-name').value;
+    const rollNo = document.getElementById('s-roll').value;
+    const branch = document.getElementById('s-branch').value;
+    if (!name || !rollNo || !branch) return alert('Fill all fields!');
+
+    await fetch('/students', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, rollNo, branch })
+    });
+
+    // show message, clear fields, reload table
+    showMsg('s-msg');
+    document.getElementById('s-name').value = '';
+    document.getElementById('s-roll').value = '';
+    document.getElementById('s-branch').value = '';
+    loadStudents();
+  }
+
+  async function loadStudents() {
+    const res  = await fetch('/students');
+    const data = await res.json();
+    const tbody = document.getElementById('student-table');
+    tbody.innerHTML = '';
+    data.forEach(s => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${s.name}</td>
+          <td>${s.rollNo}</td>
+          <td>${s.branch}</td>
+          <td><button class="del-btn" onclick="deleteStudent('${s._id}')">Delete</button></td>
+        </tr>`;
+    });
+  }
+
+  async function deleteStudent(id) {
+    await fetch('/students/' + id, { method: 'DELETE' });
+    loadStudents();
+  }
+
+  // ── EVENTS ──
+  async function registerEvent() {
+    const name      = document.getElementById('e-name').value;
+    const email     = document.getElementById('e-email').value;
+    const eventName = document.getElementById('e-event').value;
+    if (!name || !email || !eventName) return alert('Fill all fields!');
+
+    await fetch('/events', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, eventName })
+    });
+
+    showMsg('e-msg');
+    document.getElementById('e-name').value  = '';
+    document.getElementById('e-email').value = '';
+    document.getElementById('e-event').value = '';
+    loadEvents();
+  }
+
+  async function loadEvents() {
+    const res  = await fetch('/events');
+    const data = await res.json();
+    const tbody = document.getElementById('event-table');
+    tbody.innerHTML = '';
+    data.forEach(e => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${e.name}</td>
+          <td>${e.email}</td>
+          <td>${e.eventName}</td>
+        </tr>`;
+    });
+  }
+
+  // ── HELPER ──
+  function showMsg(id) {
+    const el = document.getElementById(id);
+    el.style.display = 'block';
+    setTimeout(() => el.style.display = 'none', 2500);
+  }
+</script>
+
+</body>
+</html>

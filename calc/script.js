@@ -1,17 +1,29 @@
 const display = document.getElementById("display");
+const buttons = document.querySelectorAll(".calc-element");
 
-function appendValue(value) {
-  display.value += value;
-}
+let expression = "";
 
-function clearDisplay() {
-  display.value = "";
-}
+// Loop through all buttons
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        const value = button.textContent;
 
-function calculate() {
-  try {
-    display.value = eval(display.value);
-  } catch {
-    display.value = "Error";
-  }
-}
+        if (value === "C") {
+            expression = "";
+            display.value = "";
+        } 
+        else if (value === "Enter") {
+            try {
+                expression = eval(expression).toString();
+                display.value = expression;
+            } catch {
+                display.value = "Error";
+                expression = "";
+            }
+        } 
+        else {
+            expression += value;
+            display.value = expression;
+        }
+    });
+});

@@ -1,36 +1,37 @@
-body {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  background: #f4f4f4;
-  font-family: Arial;
+body{
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.calculator {
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
-  width: 250px;
+#calculator-container{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: min-content;
 }
 
-#display {
-  width: 100%;
-  height: 40px;
-  margin-bottom: 10px;
-  text-align: right;
-  font-size: 18px;
-  padding: 5px;
+.calc-element{
+    padding: 10px;
+    margin: 5px;
+}
+.plus{
+    grid-row: span 2;
 }
 
-.buttons {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+.enter{
+    grid-row: span 2;
 }
 
-button {
-  padding: 15px;
-  font-size: 16px;
-  cursor: pointer;
+.zero{
+    grid-column: span 2;
 }
+
+/* #display{
+    grid-column: span 4;
+} */
